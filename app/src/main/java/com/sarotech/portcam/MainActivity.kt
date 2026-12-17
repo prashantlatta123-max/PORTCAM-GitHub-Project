@@ -28,7 +28,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.launch
@@ -124,7 +127,7 @@ fun PortCamApp() {
                 modifier = Modifier.align(Alignment.Center).padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text("Camera permission is required", color = Color.White)
+                Text("Camera permission is required", color = Color.White, style = TextStyle(fontSize = 15.sp))
                 Spacer(Modifier.height(12.dp))
                 Button(onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }) {
                     Text("Grant Camera Permission")
@@ -144,12 +147,12 @@ fun PortCamApp() {
                 Text(
                     text = "PORTCAM  f/${String.format("%.1f", settings.apertureFStop)}",
                     color = Color.White,
-                    style = MaterialTheme.typography.titleMedium
+                    style = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                 )
                 Text(
                     text = statusText,
                     color = Color.LightGray,
-                    style = MaterialTheme.typography.bodySmall
+                    style = TextStyle(fontSize = 12.sp)
                 )
             }
             IconButton(
@@ -171,7 +174,7 @@ fun PortCamApp() {
             if (isProcessing) {
                 CircularProgressIndicator(color = Color.White, modifier = Modifier.size(28.dp))
                 Spacer(Modifier.height(8.dp))
-                Text("Rendering Portrait...", color = Color.White, style = MaterialTheme.bodySmall)
+                Text("Rendering Portrait...", color = Color.White, style = TextStyle(fontSize = 12.sp))
                 Spacer(Modifier.height(12.dp))
             }
 
@@ -275,7 +278,7 @@ fun PortCamApp() {
         if (showSettings) {
             ModalBottomSheet(onDismissRequest = { showSettings = false }) {
                 Column(modifier = Modifier.padding(20.dp).fillMaxWidth()) {
-                    Text("PORTCAM Settings", style = MaterialTheme.typography.titleLarge)
+                    Text("PORTCAM Settings", style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold))
                     Spacer(Modifier.height(14.dp))
 
                     Text("Aperture: f/${String.format("%.2f", settings.apertureFStop)}")
@@ -304,7 +307,7 @@ fun PortCamApp() {
                     )
 
                     Spacer(Modifier.height(8.dp))
-                    Text("Model Resolution (${settings.quality.label})", style = MaterialTheme.typography.labelLarge)
+                    Text("Model Resolution (${settings.quality.label})", style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium))
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
